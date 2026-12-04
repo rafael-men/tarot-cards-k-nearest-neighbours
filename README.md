@@ -34,25 +34,25 @@ A base de cartas está localizada em `main/dataset/` e está em formato Excel, c
 
 | Arquivo | Formato | Utilizado por |
 | --- | --- | --- |
-| `Dataset-Sheet.xlsx` | Excel (aba `cards`) | `main/KNN`, `main/Bernoulli_Naive_Bayes`, `main/decision_tree`, `main/Comparações`, `main/Perceptrons-RNA`, `main/Support_Vector_Machine`, `main/Regressao/clusterizacao.ipynb` |
+| `Dataset-Sheet.xlsx` | Excel (aba `cards`) | `main/Classificacao/KNN`, `main/Classificacao/Bernoulli_Naive_Bayes`, `main/Classificacao/Arvore_de_Decisao`, `main/Classificacao/Comparacoes`, `main/Classificacao/Redes_Neurais`, `main/Classificacao/SVM`, `main/Clusterizacao/clusterizacao.ipynb` |
 
 Além das cartas, a pasta contém a base transacional usada na análise de regras de associação:
 
 | Arquivo | Descrição | Utilizado por |
 | --- | --- | --- |
-| `dataset_transacional_de_compras_apriori.txt` | 999 transações de compras de uma cafeteria. Cada linha tem um ID (`T001`, `T002`, ...) seguido dos itens comprados, entre aspas. | `main/Regressao/A_priori/A_priori.py` |
+| `dataset_transacional_de_compras_apriori.txt` | 999 transações de compras de uma cafeteria. Cada linha tem um ID (`T001`, `T002`, ...) seguido dos itens comprados, entre aspas. | `main/Regras_de_Associacao/Apriori/A_priori.py` |
 
 A matriz de distâncias do caixeiro viajante está em:
 
 | Arquivo | Descrição | Utilizado por |
 | --- | --- | --- |
-| `distancia_norte_nordeste_by_jardel.csv` | Distâncias em km entre 15 capitais do Norte e Nordeste. O CSV guarda só o triângulo inferior, e os scripts espelham a matriz. | `main/Patterns_Detection/` |
+| `distancia_norte_nordeste_by_jardel.csv` | Distâncias em km entre 15 capitais do Norte e Nordeste. O CSV guarda só o triângulo inferior, e os scripts espelham a matriz. | `main/Otimizacao/` |
 
 A série temporal está localizada em:
 
 | Arquivo | Descrição | Utilizado por |
 |---|---|---|
-| `yahoo_stock.csv` | Histórico do valor de fechamento das ações do Yahoo! (Yahoo Finance / Kaggle) | `main/Regressao/series-temporais.ipynb` |
+| `yahoo_stock.csv` | Histórico do valor de fechamento das ações do Yahoo! (Yahoo Finance / Kaggle) | `main/Series_Temporais/series-temporais.ipynb` |
 
 ### Definição do rótulo (target)
 
@@ -185,7 +185,7 @@ Esses scripts utilizam `StratifiedKFold` com divisão por índice (`skf.split`) 
 
 ### 2. Séries temporais
 
-**Notebook:** `main/Regressao/series-temporais.ipynb`
+**Notebook:** `main/Series_Temporais/series-temporais.ipynb`
 
 O objetivo é prever o valor de fechamento das ações do Yahoo! em um horizonte de 15 passos, comparando três modelos com o mesmo esquema de avaliação.
 
@@ -237,7 +237,7 @@ O SVR transforma a série temporal em um problema de aprendizado supervisionado:
 
 ### 3. Clusterização
 
-**Notebook:** `main/Regressao/clusterizacao.ipynb`
+**Notebook:** `main/Clusterizacao/clusterizacao.ipynb`
 
 O objetivo é aplicar K-Means e DBSCAN sobre a base das cartas, sem utilizar a coluna de classe, para verificar se os agrupamentos encontrados correspondem às classes originais.
 
@@ -295,7 +295,7 @@ O DBSCAN encontrou dois clusters densos e classificou aproximadamente 23% das ca
 
 ### 4. Regras de associação (Apriori)
 
-**Script:** `main/Regressao/A_priori/A_priori.py`
+**Script:** `main/Regras_de_Associacao/Apriori/A_priori.py`
 
 O objetivo é encontrar combinações de itens que aparecem juntos com frequência nas compras, usando o algoritmo Apriori da biblioteca `mlxtend`.
 
@@ -343,7 +343,7 @@ Regras com lift alto envolvendo itens pouco frequentes, como Sanduíche Natural 
 
 ### 5. Caixeiro viajante (PCV)
 
-**Notebooks e scripts:** `main/Patterns_Detection/`
+**Notebooks e scripts:** `main/Otimizacao/`
 
 O objetivo é encontrar a rota mais curta que visita todas as 15 capitais e volta à cidade inicial (Aracaju). O problema é NP-difícil, então o notebook compara heurísticas com o ótimo exato.
 
@@ -379,22 +379,22 @@ O objetivo é encontrar a rota mais curta que visita todas as 15 capitais e volt
 
 | Script | Modelo(s) | Hiperparâmetros | Validação |
 | --- | --- | --- | --- |
-| `main/KNN/main.py` | KNN | Grade descrita anteriormente, distância cosseno | 5-fold aninhado |
-| `main/Bernoulli_Naive_Bayes/main.py` | Bernoulli NB | Grade descrita anteriormente | 5-fold aninhado |
-| `main/Comparações/knn_dt.py` | Árvore + KNN | `max_depth=3`; `k=5` | Hold-out 25% + 5-fold |
-| `main/Comparações/knn_dt_nb_trees.py` | NB + Árvore + KNN | `BernoulliNB(alpha=1.0)`; `max_depth=3`; `k=5` | Hold-out 25% + 5-fold |
-| `main/Comparações/knn_dt__nb_trees_forest.py` | NB + Árvore + RF + KNN | Parâmetros anteriores + `n_estimators=200` | Hold-out 25% + 5-fold |
-| `main/Comparações/knn_nb.py` | KNN + Naive Bayes | Consultar o script | Consultar o script |
-| `main/decision_tree/main.py` | Árvore de Decisão | `criterion='gini'`, `max_depth=3` | Hold-out 25% |
-| `main/decision_tree/random_forest/main.py` | Random Forest | `n_estimators=200`, `n_jobs=-1` | Hold-out 25% + 5-fold |
-| `main/Perceptrons-RNA/mlp.py` | MLP (implementada com NumPy) | Camadas ocultas `(8,)`, `(16,)`, `(32,)`; `iteracoes` 100 a 1000; `lambd` 0 a 0,3 | Hold-out 20% + 5-fold repetido (3 vezes) |
-| `main/Support_Vector_Machine/svc.py` | SVC | `C` 0,01 a 100; kernel `linear`, `rbf`, `poly`, `sigmoid` | Hold-out 25% + GridSearchCV 5-fold |
-| `main/Regressao/A_priori/A_priori.py` | Apriori (regras de associação) | `min_support` escolhido automaticamente entre 0,01 e 0,30; `confidence` ≥ 0,7 | Critério de apoio mínimo de 50 transações |
-| `main/Patterns_Detection/Otimização-Combinatória.ipynb` | Vizinho mais próximo, hill climbing (2-opt), Held-Karp | Partida em Aracaju; reinícios aleatórios | Comparação com o ótimo exato |
-| `main/Patterns_Detection/pcv_norte_nordeste_completo.ipynb` | NN, NN + HC, HC com reinícios, AG, Held-Karp | AG: população 100, 1000 gerações, mutação 0,2; 10 execuções por configuração | Comparação com o ótimo exato |
-| `main/Patterns_Detection/Gen_Alg.py` | Algoritmo genético | População 100, 1000 gerações, mutação 0,2 | Sem semente; execuções diferentes geram rotas diferentes |
-| `main/Regressao/series-temporais.ipynb` | ETS + ARIMA + SVR | Grades descritas anteriormente | Backtest 15 passos / MAPE |
-| `main/Regressao/clusterizacao.ipynb` | K-Means + DBSCAN | `k=5`; `eps` por k-distance | Atribuição ótima + ARI |
+| `main/Classificacao/KNN/main.py` | KNN | Grade descrita anteriormente, distância cosseno | 5-fold aninhado |
+| `main/Classificacao/Bernoulli_Naive_Bayes/main.py` | Bernoulli NB | Grade descrita anteriormente | 5-fold aninhado |
+| `main/Classificacao/Comparacoes/knn_dt.py` | Árvore + KNN | `max_depth=3`; `k=5` | Hold-out 25% + 5-fold |
+| `main/Classificacao/Comparacoes/knn_dt_nb_trees.py` | NB + Árvore + KNN | `BernoulliNB(alpha=1.0)`; `max_depth=3`; `k=5` | Hold-out 25% + 5-fold |
+| `main/Classificacao/Comparacoes/knn_dt__nb_trees_forest.py` | NB + Árvore + RF + KNN | Parâmetros anteriores + `n_estimators=200` | Hold-out 25% + 5-fold |
+| `main/Classificacao/Comparacoes/knn_nb.py` | KNN + Naive Bayes | Consultar o script | Consultar o script |
+| `main/Classificacao/Arvore_de_Decisao/main.py` | Árvore de Decisão | `criterion='gini'`, `max_depth=3` | Hold-out 25% |
+| `main/Classificacao/Arvore_de_Decisao/random_forest/main.py` | Random Forest | `n_estimators=200`, `n_jobs=-1` | Hold-out 25% + 5-fold |
+| `main/Classificacao/Redes_Neurais/mlp.py` | MLP (implementada com NumPy) | Camadas ocultas `(8,)`, `(16,)`, `(32,)`; `iteracoes` 100 a 1000; `lambd` 0 a 0,3 | Hold-out 20% + 5-fold repetido (3 vezes) |
+| `main/Classificacao/SVM/svc.py` | SVC | `C` 0,01 a 100; kernel `linear`, `rbf`, `poly`, `sigmoid` | Hold-out 25% + GridSearchCV 5-fold |
+| `main/Regras_de_Associacao/Apriori/A_priori.py` | Apriori (regras de associação) | `min_support` escolhido automaticamente entre 0,01 e 0,30; `confidence` ≥ 0,7 | Critério de apoio mínimo de 50 transações |
+| `main/Otimizacao/Otimização-Combinatória.ipynb` | Vizinho mais próximo, hill climbing (2-opt), Held-Karp | Partida em Aracaju; reinícios aleatórios | Comparação com o ótimo exato |
+| `main/Otimizacao/pcv_norte_nordeste_completo.ipynb` | NN, NN + HC, HC com reinícios, AG, Held-Karp | AG: população 100, 1000 gerações, mutação 0,2; 10 execuções por configuração | Comparação com o ótimo exato |
+| `main/Otimizacao/Gen_Alg.py` | Algoritmo genético | População 100, 1000 gerações, mutação 0,2 | Sem semente; execuções diferentes geram rotas diferentes |
+| `main/Series_Temporais/series-temporais.ipynb` | ETS + ARIMA + SVR | Grades descritas anteriormente | Backtest 15 passos / MAPE |
+| `main/Clusterizacao/clusterizacao.ipynb` | K-Means + DBSCAN | `k=5`; `eps` por k-distance | Atribuição ótima + ARI |
 
 ### Observação sobre o Naive Bayes
 
@@ -408,14 +408,14 @@ Na versão reescrita (`Bernoulli_Naive_Bayes`), a variável numérica é transfo
 
 ### Redes neurais (MLP) e SVM
 
-**`main/Perceptrons-RNA/mlp.py`**
+**`main/Classificacao/Redes_Neurais/mlp.py`**
 
 - Rede neural multicamadas implementada com NumPy: tangente hiperbólica nas camadas ocultas, sigmoide na saída, regularização L2 e gradiente descendente com taxa de aprendizado 0,1.
 - Pré-processamento: `OneHotEncoder` para as categóricas, `StandardScaler` para `number_numerology` e `TfidfVectorizer` com 200 termos para os textos.
 - Alvos: `suit` e `arcana`, avaliados separadamente.
 - Seleção de hiperparâmetros por validação cruzada 5-fold repetida 3 vezes, com 20% das cartas reservados para teste.
 
-**`main/Support_Vector_Machine/svc.py`**
+**`main/Classificacao/SVM/svc.py`**
 
 - `SVC` com pré-processamento em `Pipeline` e `ColumnTransformer`: `OneHotEncoder`, mediana + `StandardScaler` e `TfidfVectorizer` com 20 termos por coluna textual.
 - Alvo: classe final (`major`, `wands`, `cups`, `swords`, `pentacles`).
@@ -423,7 +423,7 @@ Na versão reescrita (`Bernoulli_Naive_Bayes`), a variável numérica é transfo
 
 ### Visualização da árvore
 
-O arquivo `main/decision_tree/tree.py` apenas plota a árvore treinada em `main/decision_tree/main.py`, utilizando `plot_tree` e `matplotlib`.
+O arquivo `main/Classificacao/Arvore_de_Decisao/tree.py` apenas plota a árvore treinada em `main/Classificacao/Arvore_de_Decisao/main.py`, utilizando `plot_tree` e `matplotlib`.
 
 ---
 
@@ -489,47 +489,99 @@ O arquivo `main/requirements.txt` contém:
 
 ### Executando os scripts
 
-Os scripts de KNN e Bernoulli NB montam o caminho do dataset a partir da localização do próprio arquivo. Portanto, podem ser executados de qualquer diretório. O script do Apriori também faz isso.
+O script do Apriori monta o caminho do dataset a partir da localização do próprio arquivo, então roda de qualquer pasta.
 
-Os demais scripts ainda utilizam caminhos relativos ao diretório de trabalho. Execute-os a partir da pasta indicada na tabela para evitar erros `FileNotFoundError`.
+Os demais scripts usam caminhos relativos ao diretório de trabalho. Execute-os a partir da pasta indicada na tabela para evitar erros `FileNotFoundError`.
 
 | Script | Executar a partir de | Comando |
 | --- | --- | --- |
-| KNN | Qualquer pasta | `python main/KNN/main.py` |
-| Bernoulli_Naive_Bayes | Qualquer pasta | `python main/Bernoulli_Naive_Bayes/main.py` |
-| Regressao/A_priori | Qualquer pasta | `python main/Regressao/A_priori/A_priori.py` |
-| Patterns_Detection/Gen_Alg.py | `main/Patterns_Detection/` | `python Gen_Alg.py` |
-| Patterns_Detection/*.ipynb | Jupyter / VS Code | Executar células em ordem |
-| decision_tree/main.py | `main/` | `python decision_tree/main.py` |
-| decision_tree/tree.py | `main/` | `python decision_tree/tree.py` |
-| random_forest/main.py | `main/decision_tree/random_forest/` | `python main.py` |
-| Comparações/knn_dt.py | `main/Comparações/` | `python knn_dt.py` |
-| Comparações/knn_dt_nb_trees.py | `main/Comparações/` | `python knn_dt_nb_trees.py` |
-| Comparações/knn_dt__nb_trees_forest.py | `main/Comparações/` | `python knn_dt__nb_trees_forest.py` |
-| Comparações/knn_nb.py | `main/Comparações/` | `python knn_nb.py` |
-| Perceptrons-RNA/mlp.py | `main/Perceptrons-RNA/` | `python mlp.py` |
-| Support_Vector_Machine/svc.py | `main/` | `python Support_Vector_Machine/svc.py` |
+| KNN | `main/Classificacao/KNN/` | `python main.py` |
+| Bernoulli_Naive_Bayes | `main/Classificacao/Bernoulli_Naive_Bayes/` | `python main.py` |
+| Regras_de_Associacao/Apriori | Qualquer pasta | `python main/Regras_de_Associacao/Apriori/A_priori.py` |
+| Otimizacao/Gen_Alg.py | `main/Otimizacao/` | `python Gen_Alg.py` |
+| Otimizacao/*.ipynb | Jupyter / VS Code | Executar células em ordem |
+| Arvore_de_Decisao/main.py | `main/` | `python Classificacao/Arvore_de_Decisao/main.py` |
+| Arvore_de_Decisao/tree.py | `main/` | `python Classificacao/Arvore_de_Decisao/tree.py` |
+| random_forest/main.py | `main/Classificacao/Arvore_de_Decisao/random_forest/` | `python main.py` |
+| Comparacoes/knn_dt.py | `main/Classificacao/Comparacoes/` | `python knn_dt.py` |
+| Comparacoes/knn_dt_nb_trees.py | `main/Classificacao/Comparacoes/` | `python knn_dt_nb_trees.py` |
+| Comparacoes/knn_dt__nb_trees_forest.py | `main/Classificacao/Comparacoes/` | `python knn_dt__nb_trees_forest.py` |
+| Comparacoes/knn_nb.py | `main/Classificacao/Comparacoes/` | `python knn_nb.py` |
+| Redes_Neurais/mlp.py | `main/Classificacao/Redes_Neurais/` | `python mlp.py` |
+| SVM/svc.py | `main/` | `python Classificacao/SVM/svc.py` |
 | series-temporais.ipynb | Jupyter / VS Code | Executar células em ordem |
 | clusterizacao.ipynb | Jupyter / VS Code | Executar células em ordem |
 
 **Observações importantes**
 
-- `decision_tree/tree.py` importa `main` por meio de `from main import preprocessador, classificador`. Portanto, depende de `main/decision_tree/main.py` e precisa de um backend interativo do Matplotlib para exibir a figura.
-- Os notebooks em `Regressao/` utilizam caminhos absolutos para o dataset (`C:\Users\rafaelmg\Downloads\algorithms-ML\main\dataset\...`). Ajuste esses caminhos caso o repositório seja clonado em outra máquina.
+- `Arvore_de_Decisao/tree.py` importa `main` por meio de `from main import preprocessador, classificador`. Portanto, depende de `main/Classificacao/Arvore_de_Decisao/main.py` e precisa de um backend interativo do Matplotlib para exibir a figura.
+- Os notebooks em `Series_Temporais/` e `Clusterizacao/` utilizam caminhos absolutos para o dataset (`C:\Users\rafaelmg\Downloads\algorithms-ML\main\dataset\...`). Ajuste esses caminhos caso o repositório seja clonado em outra máquina.
 - O notebook `series-temporais.ipynb` utiliza statsmodels (ETS e ARIMA) e pode demorar alguns minutos durante a execução da grade de parâmetros do SVR.
 - Os scripts de KNN e Bernoulli NB executam busca em grade dentro da validação aninhada e podem levar mais tempo que os demais.
 
+## Estrutura do projeto
+
+```text
+.
+├── README.md
+├── .gitignore
+└── main/
+    ├── dataset/
+    │   ├── Dataset-Sheet.xlsx
+    │   ├── dataset_transacional_de_compras_apriori.txt
+    │   ├── distancia_norte_nordeste_by_jardel.csv
+    │   └── yahoo_stock.csv
+    │
+    ├── Classificacao/
+    │   ├── KNN/
+    │   │   └── main.py
+    │   ├── Bernoulli_Naive_Bayes/
+    │   │   └── main.py
+    │   ├── Arvore_de_Decisao/
+    │   │   ├── main.py
+    │   │   ├── tree.py
+    │   │   └── random_forest/
+    │   │       └── main.py
+    │   ├── SVM/
+    │   │   └── svc.py
+    │   ├── Redes_Neurais/
+    │   │   └── mlp.py
+    │   └── Comparacoes/
+    │       ├── knn_dt.py
+    │       ├── knn_dt_nb_trees.py
+    │       ├── knn_dt__nb_trees_forest.py
+    │       └── knn_nb.py
+    │
+    ├── Regras_de_Associacao/
+    │   └── Apriori/
+    │       └── A_priori.py
+    │
+    ├── Series_Temporais/
+    │   └── series-temporais.ipynb
+    │
+    ├── Clusterizacao/
+    │   └── clusterizacao.ipynb
+    │
+    ├── Otimizacao/
+    │   ├── Gen_Alg.py
+    │   ├── Otimização-Combinatória.ipynb
+    │   └── pcv_norte_nordeste_completo.ipynb
+    │
+    └── requirements.txt
+```
 
 **Descrição dos principais diretórios:**
 
 - `dataset/`: bases de dados utilizadas nos experimentos (cartas, transações de compras e ações do Yahoo!).
-- `KNN/`: implementação do KNN com Pipeline, distância cosseno e validação cruzada aninhada.
-- `Bernoulli_Naive_Bayes/`: implementação do Bernoulli Naive Bayes com features binárias.
-- `decision_tree/`: implementação e visualização da árvore de decisão e Random Forest.
-- `Support_Vector_Machine/`: classificação com SVC e busca de hiperparâmetros.
-- `Perceptrons-RNA/`: rede neural multicamadas (MLP) implementada com NumPy.
-- `Regressao/`: séries temporais, clusterização e regras de associação (Apriori).
-- `Comparações/`: experimentos comparativos entre diferentes classificadores.
-- `Patterns_Detection/`: caixeiro viajante entre capitais do Norte e Nordeste, com heurísticas e Held-Karp.
+- `Classificacao/KNN/`: implementação do KNN com Pipeline, distância cosseno e validação cruzada aninhada.
+- `Classificacao/Bernoulli_Naive_Bayes/`: implementação do Bernoulli Naive Bayes com features binárias.
+- `Classificacao/Arvore_de_Decisao/`: implementação e visualização da árvore de decisão e Random Forest.
+- `Classificacao/SVM/`: classificação com SVC e busca de hiperparâmetros.
+- `Classificacao/Redes_Neurais/`: rede neural multicamadas (MLP) implementada com NumPy.
+- `Series_Temporais/`: previsão de séries temporais com ETS, ARIMA e SVR.
+- `Clusterizacao/`: K-Means e DBSCAN sobre a base de cartas.
+- `Regras_de_Associacao/`: Apriori sobre as compras da cafeteria.
+- `Classificacao/Comparacoes/`: experimentos comparativos entre diferentes classificadores.
+- `Otimizacao/`: caixeiro viajante entre capitais do Norte e Nordeste, com heurísticas e Held-Karp.
 
 ---

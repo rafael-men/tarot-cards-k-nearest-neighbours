@@ -10,7 +10,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 # Usa um peceptron multicamadas para classificar cartas por naipe e arcano maior
 
-dataset = '../dataset/Dataset-Sheet.xlsx'
+dataset = '../../dataset/Dataset-Sheet.xlsx'
 
 def sigmoid(z):
    return 1 / (1 + np.exp(-z))

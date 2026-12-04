@@ -11,7 +11,7 @@ from sklearn.pipeline import Pipeline
 from sklearn.pipeline import Pipeline as SKPipeline
 
 
-dataset = '../dataset/Dataset-Sheet.xlsx'
+dataset = '../../dataset/Dataset-Sheet.xlsx'
 
 df = pd.read_excel(dataset)
 

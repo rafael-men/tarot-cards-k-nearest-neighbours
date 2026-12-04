@@ -2,6 +2,7 @@ import random
 import numpy as np
 import pandas as pd
 
+
 dataset = '../dataset/distancia_norte_nordeste_by_jardel.csv'
 df = pd.read_csv(dataset, index_col=0)
 cidades = list(df.index)

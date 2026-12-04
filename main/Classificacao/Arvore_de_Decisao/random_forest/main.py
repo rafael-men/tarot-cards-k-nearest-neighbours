@@ -7,7 +7,7 @@ from sklearn.preprocessing import LabelEncoder, OneHotEncoder, StandardScaler
 from sklearn.model_selection import StratifiedKFold, cross_val_score, train_test_split
 from sklearn.metrics import classification_report, confusion_matrix, accuracy_score, f1_score
 
-dataset = '../../dataset/Dataset-Sheet.xlsx'
+dataset = '../../../dataset/Dataset-Sheet.xlsx'
 df = pd.read_excel(dataset)
 categorias = ['planet', 'zodiac', 'yes_no', 'yes_no_reversed']
 numericas = ['number_numerology']

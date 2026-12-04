@@ -8,7 +8,7 @@ from sklearn.metrics import classification_report, confusion_matrix, f1_score
 from sklearn.pipeline import Pipeline
 
 
-dataset = '../dataset/Dataset-Sheet.xlsx'
+dataset = '../../dataset/Dataset-Sheet.xlsx'
 
 df = pd.read_excel(dataset)
 

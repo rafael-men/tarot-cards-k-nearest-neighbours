@@ -8,7 +8,7 @@ from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.preprocessing import OneHotEncoder
 
 
-dataset = '../dataset/Dataset-Sheet.xlsx'
+dataset = '../../dataset/Dataset-Sheet.xlsx'
 categorias = ["planet", "zodiac", "element", "yes_no", "yes_no_reversed"]
 numericas = ["number_numerology"]
 texto = [

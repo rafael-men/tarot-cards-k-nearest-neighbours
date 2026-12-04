@@ -8,9 +8,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-# Classificação de cartas por naipe e arcano maior com KNN, comparando acuracias com validação cruzada K-Fold (5)
+#classificação de cartas por naipe e arcano maior com KNN, comparando acuracias com validação cruzada K-Fold (5)
 
-dataset = '../dataset/Dataset-Sheet.xlsx'
+dataset = '../../dataset/Dataset-Sheet.xlsx'
 categorias = [ 'planet', 'zodiac', 'element', 'yes_no', 'yes_no_reversed' ]
 numericas = [ 'number_numerology' ]
 texto = [
